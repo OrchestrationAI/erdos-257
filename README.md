@@ -4,7 +4,21 @@
 
 For an infinite set $A$ of positive integers, the sum $\sum_{d\in A}1/(b^d-1)$ is irrational for every integer $b\ge2$ if eventually $\omega(d)\le c\sqrt{\log\log\log d}$ on $A$, where $0<c<\sqrt{2/\log 2}$. Here $\omega$ counts distinct prime factors. The unrestricted question remains open.
 
-## What to check
+## Check this repository
+
+[Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof source](Proof257.lean) · [Scope and provenance](formalization.yaml)
+
+With Git, elan and a Linux environment supporting bubblewrap, run the following commands from a fresh clone. The toolchain and Mathlib revision are pinned.
+
+```sh
+lake exe cache get
+lake build
+lake comparator
+```
+
+The repository ports the published development to Lean 4.37.1. Related modules are grouped into larger source files. The deliberate `sorry` placeholders in the challenge specify the comparison targets. The solution proves those statements from the proof source. Only the restricted-support result in Corollary 2, part 1 is a comparison target.
+
+## Published proof guide
 
 Start with `E257.Certificate.low` in `Certificate257.lean`. The certificate separates the growing-layers theorem, this corollary and a second corollary with a mixed hypothesis.
 
@@ -18,7 +32,7 @@ lake build
 lake env lean Certificate257.lean
 ```
 
-The published sources target Lean 4.29.0 and Mathlib v4.29.0. The archive is the reference version for the paper. Any port to a newer toolchain needs its own verification.
+The published sources target Lean 4.29.0 and Mathlib v4.29.0. The archive is the reference version for the paper.
 
 ## Credits
 
